@@ -1,7 +1,6 @@
 // Runs after `craco build`. Writes the page's main text and links into build/index.html
 // inside <div id="root">, so crawlers and link previews see real content without running
-// JavaScript. It is visually hidden (like a screen-reader-only block) so visitors never see
-// unstyled text while the app loads; React replaces it as soon as the app mounts.
+// JavaScript. React replaces this markup as soon as the app loads.
 // Also sets the sitemap's <lastmod> to the build date. No dependencies.
 
 const fs = require("fs");
@@ -30,7 +29,7 @@ const c = loadModule("src/data/content.js", { getStats });
 const S = getStats();
 
 const html = `
-<div id="seo-static" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0">
+<div style="max-width:1100px;margin:0 auto;padding:120px 20px 60px;font-family:sans-serif;color:#e4e4e7;line-height:1.6">
   <h1>Asha WebTech IT Solutions: websites, apps and digital marketing</h1>
   <p>Asha WebTech IT Solutions Pvt Ltd, led by founder Chandrabhan Singh Dhakad, is a web and app development company in Bhopal, India.
   We run ${c.WEBSITES.length} websites of our own, have published 13 Android apps and 3 Chrome extensions, and have delivered
