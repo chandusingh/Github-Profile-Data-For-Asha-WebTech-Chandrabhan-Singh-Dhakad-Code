@@ -3,12 +3,12 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 
 const LINKS = [
+  ["Home", "#top"],
   ["Profiles", "#profiles"],
   ["Founder", "#founder"],
   ["Websites", "#websites"],
   ["Services", "#services"],
   ["Apps", "#apps"],
-  ["README", "#readme"],
   ["Contact", "#contact"],
 ];
 
@@ -17,7 +17,7 @@ export const Nav = () => {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10 pt-4">
-        <nav className="glass rounded-2xl px-4 md:px-6 h-16 flex items-center justify-between">
+        <nav aria-label="Main" className="glass rounded-2xl px-4 md:px-6 h-16 flex items-center justify-between">
           <Logo />
           <ul className="hidden lg:flex items-center gap-8 text-sm text-zinc-300">
             {LINKS.map(([l, h]) => (
@@ -29,7 +29,7 @@ export const Nav = () => {
           <a data-testid="nav-cta" href="#contact" className="btn-grad text-sm max-sm:!hidden">
             Start a project <ArrowUpRight size={16} />
           </a>
-          <button data-testid="nav-menu-toggle" className="lg:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
+          <button data-testid="nav-menu-toggle" className="lg:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </button>
         </nav>
