@@ -1,0 +1,48 @@
+name: Build production zip
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          yarn install --non-interactive
+
+      - name: Build site
+        env:
+          CI: false                 # don't fail the build on lint warnings
+          GENERATE_SOURCEMAP: false # keep source maps off the live server
+        run: yarn build
+
+      - name: Create production zip
+        run: |
+          cd build
+          zip -r ../ashawebtechitsolutions-in-production.zip . -x "*.map"
+
+      - name: Upload production zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: ashawebtechitsolutions-in-production
+          path: frontend/ashawebtechitsolutions-in-production.zip
+          retention-days: 30

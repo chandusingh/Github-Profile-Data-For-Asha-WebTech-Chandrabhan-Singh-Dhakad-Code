@@ -15,11 +15,11 @@ export const LogoMark = ({ size = 34 }) => (
 );
 
 export const Logo = () => (
-  <a href="#top" data-testid="nav-logo" className="flex items-center gap-3">
+  <a href="#top" data-testid="nav-logo" className="flex items-center gap-3" aria-label="Asha WebTech IT Solutions, back to top">
     <LogoMark />
-    <span className="font-display text-sm leading-none tracking-tight">
-      ASHA<span className="grad-text">/</span>BUILD
-      <span className="block font-mono text-[10px] tracking-[0.25em] text-zinc-400 mt-1">INDEX · 2026</span>
+    <span className="font-display text-sm leading-tight tracking-tight">
+      Asha WebTech
+      <span className="block text-[11px] font-normal text-zinc-400" style={{ fontFamily: "Instrument Sans, sans-serif" }}>IT Solutions Pvt Ltd</span>
     </span>
   </a>
 );
