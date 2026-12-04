@@ -9,6 +9,13 @@ SITES = ["ashawebtechitsolutions.com", "codelumeitsolution.com", "thedeveloperbe
          "algotrivo.com", "codetunix.com", "chandrabhansingh.in", "leadmappo.com"]
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "public", "shots")
+SITES = ["ashawebtechitsolutions.com", "codelumeitsolution.com", "thedeveloperbench.com", "creativestudiobyasha.com",
+         "cloneapptech.com", "clonegametech.com", "boostwithai.in", "athlevoitsolution.com", "careframesolution.com",
+         "webboxsoftware.com", "trivorealestate.com", "rigorfield.com", "futurewebdevs.com", "industrixsolution.com",
+         "mapvanta.com", "webdevprovider.in", "ashawebtechitsolutions.in", "marketingtech.in", "vanshtechnologies.in",
+         "algotrivo.com", "codetunix.com", "chandrabhansingh.in", "leadmappo.com"]
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "public", "shots")
 
 
 async def shot(browser, d):
@@ -32,6 +39,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for d in SITES:
+            if not os.path.exists(os.path.join(OUT, f"{d}.jpg")):
             if not os.path.exists(os.path.join(OUT, f"{d}.jpg")):
                 await shot(b, d)
         await b.close()
