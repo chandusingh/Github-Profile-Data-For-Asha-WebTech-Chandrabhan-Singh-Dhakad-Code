@@ -1,3 +1,7 @@
+import { getStats } from "./stats";
+
+const S = getStats();
+
 export const CONTACT = {
   phone: "+91 70243 15567",
   phoneHref: "tel:+917024315567",
@@ -17,15 +21,17 @@ export const CONTACT = {
 };
 
 export const STATS = [
-  { value: 8, suffix: "+", label: "Years building (founder)", color: "var(--c-violet)" },
-  { value: 650, suffix: "+", label: "Projects engineered", color: "var(--c-pink)" },
-  { value: 500, suffix: "+", label: "Projects delivered (company)", color: "var(--c-amber)" },
-  { value: 350, suffix: "+", label: "Happy clients", color: "var(--c-cyan)" },
-  { value: 13, suffix: "", label: "Own websites & brands", color: "var(--c-lime)" },
-  { value: 13, suffix: "", label: "Android apps on Play", color: "var(--c-pink)" },
-  { value: 3, suffix: "", label: "Chrome extensions", color: "var(--c-cyan)" },
-  { value: 149, suffix: "", label: "Live links in our portfolio", color: "var(--c-amber)" },
+  { value: `${S.clients}+`, label: "Happy clients", color: "var(--c-cyan)" },
+  { value: `${S.projects}+`, label: "Projects delivered", color: "var(--c-pink)" },
+  { value: `${S.rating}+`, label: "Average client rating", color: "var(--c-amber)" },
+  { value: `${S.years}+`, label: "Years of experience", color: "var(--c-violet)" },
+  { value: "23", label: "Own websites & brands", color: "var(--c-lime)" },
+  { value: "13", label: "Android apps on Google Play", color: "var(--c-pink)" },
+  { value: "3", label: "Chrome extensions", color: "var(--c-cyan)" },
+  { value: "15+", label: "Countries served", color: "var(--c-amber)" },
 ];
+
+export const STATS_NOW = S;
 
 export const PROFILES = [
   {
@@ -37,7 +43,7 @@ export const PROFILES = [
     github: "https://github.com/Asha-WebTech-IT-Solutions",
     email: CONTACT.companyEmail,
     site: "https://ashawebtechitsolutions.com/",
-    facts: ["5+ years", "500+ projects", "350+ clients", "HQ Bhopal"],
+    facts: [`${S.projects}+ projects`, `${S.clients}+ clients`, `${S.rating}+ rating`, "HQ Bhopal"],
     accent: "var(--c-amber)",
     org: true,
   },
@@ -50,25 +56,35 @@ export const PROFILES = [
     github: "https://github.com/chandusingh",
     email: CONTACT.founderEmail,
     site: "https://chandrabhansingh.in/",
-    facts: ["8+ years", "650+ projects", "13 apps", "3 extensions"],
+    facts: [`${S.years}+ years`, `${S.projects}+ projects`, "13 apps", "3 extensions"],
     accent: "var(--c-pink)",
   },
 ];
 
 export const WEBSITES = [
-  { domain: "ashawebtechitsolutions.com", name: "Asha WebTech", desc: "Flagship web development & digital marketing agency" },
-  { domain: "ashawebtechitsolutions.in", name: "Asha WebTech India", desc: "Company website — India domain" },
-  { domain: "codelumeitsolution.com", name: "Codelume IT Solution", desc: "Software & web development" },
+  { domain: "ashawebtechitsolutions.com", name: "Asha WebTech IT Solutions", desc: "Flagship web development and digital marketing company" },
+  { domain: "codelumeitsolution.com", name: "CodeLume IT Solution", desc: "Software and web development" },
+  { domain: "thedeveloperbench.com", name: "The Developer Bench", desc: "Remote developers and engineering teams on flexible terms" },
+  { domain: "creativestudiobyasha.com", name: "Creative Studio By Asha", desc: "Logo, branding, UI/UX and graphic design" },
+  { domain: "cloneapptech.com", name: "CloneAppTech", desc: "Clone, white-label and custom mobile apps" },
+  { domain: "clonegametech.com", name: "CloneGameTech", desc: "Casual mobile and web game development" },
+  { domain: "boostwithai.in", name: "Boost With AI", desc: "AI agents, chatbots, voice AI and workflow automation" },
+  { domain: "athlevoitsolution.com", name: "Athlevo IT Solution", desc: "Websites, software and apps for fitness, sports and wellness" },
+  { domain: "careframesolution.com", name: "CareFrame Solution", desc: "Hospital websites, patient apps and healthcare software" },
   { domain: "webboxsoftware.com", name: "WebBox Software", desc: "Custom software solutions" },
-  { domain: "futurewebdevs.com", name: "Future Web Devs", desc: "Web development brand" },
+  { domain: "trivorealestate.com", name: "Trivo Real Estate", desc: "Real estate websites, portals, CRM and software" },
+  { domain: "rigorfield.com", name: "Rigorfield", desc: "Security and compliance assessment services" },
+  { domain: "futurewebdevs.com", name: "Future Web Devs", desc: "Web development services" },
+  { domain: "industrixsolution.com", name: "Industrix Solution", desc: "Websites, ERP/CRM, automation and apps for manufacturers" },
+  { domain: "mapvanta.com", name: "Mapvanta", desc: "Google Business Profile optimisation and local SEO" },
   { domain: "webdevprovider.in", name: "Web Dev Provider", desc: "Website development services" },
-  { domain: "marketingtech.in", name: "MarketingTech", desc: "Digital marketing & growth solutions" },
-  { domain: "vanshtechnologies.in", name: "Vansh Technologies", desc: "IT solutions & software development" },
-  { domain: "algotrivo.com", name: "Algotrivo", desc: "Technology & software solutions" },
-  { domain: "codetunix.com", name: "CodeTunix", desc: "Premium web & app development agency" },
-  { domain: "chandrabhansingh.in", name: "Chandrabhan Singh", desc: "Founder brand & personal portfolio" },
-  { domain: "leadmappo.com", name: "LeadMappo", desc: "Lead generation & marketing automation SaaS" },
-  { domain: "rigorfield.com", name: "RigorField", desc: "Custom web platform" },
+  { domain: "ashawebtechitsolutions.in", name: "Asha WebTech IT Solutions (India)", desc: "Company and founder index: websites, apps and services" },
+  { domain: "marketingtech.in", name: "MarketingTech", desc: "Digital marketing and growth solutions" },
+  { domain: "vanshtechnologies.in", name: "Vansh Technologies", desc: "IT solutions and software development" },
+  { domain: "algotrivo.com", name: "Algotrivo", desc: "Technology and software solutions" },
+  { domain: "codetunix.com", name: "CodeTunix Technologies", desc: "Web and app development agency, Bhopal" },
+  { domain: "chandrabhansingh.in", name: "Chandrabhan Singh", desc: "Founder's personal website and portfolio" },
+  { domain: "leadmappo.com", name: "LeadMappo", desc: "Lead generation and marketing automation SaaS" },
 ];
 
 export const SERVICES = [
@@ -140,7 +156,3 @@ export const CLIENTS = [
 
 export const TECH = ["React", "Next.js", "Node.js", "Express", "PHP", "MongoDB", "MySQL", "PostgreSQL", "WordPress", "WooCommerce", "Shopify", "Tailwind", "Firebase", "Cloudflare", "Android", "REST APIs", "Google Ads", "SEO"];
 
-export const README_FILES = [
-  { key: "company", label: "Asha-WebTech-IT-Solutions", file: "/readmes/Asha-WebTech-IT-Solutions-README.md", repo: "https://github.com/Asha-WebTech-IT-Solutions/Asha-WebTech-IT-Solutions" },
-  { key: "founder", label: "chandusingh", file: "/readmes/chandusingh-README.md", repo: "https://github.com/chandusingh/chandusingh" },
-];
